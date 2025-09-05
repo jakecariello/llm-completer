@@ -1,69 +1,93 @@
-# React + TypeScript + Vite
+# LLM Completer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript + Vite application that provides intelligent text completion using Google's Gemini AI. Features real-time predictive text with proper spacing and case handling.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Real-time text completion using Gemini AI
+- Proper spacing handling with leading space detection
+- Case style preservation (maintains input text case)
+- Modern React with TypeScript and Vite
+- Tailwind CSS for styling
+- Dynamic favicon generation from Lucide React icons
 
-## Expanding the ESLint configuration
+## Quick Start
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Install dependencies:**
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+   ```bash
+   yarn install
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+2. **Set up your Gemini API key:**
+   Create a `.env` file in the root directory:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   ```bash
+   VITE_GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+
+   Get your API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
+
+3. **Start development server:**
+   ```bash
+   yarn dev
+   ```
+
+## Available Scripts
+
+- `yarn dev` - Start development server
+- `yarn build` - Build for production
+- `yarn preview` - Preview production build
+- `yarn lint` - Run ESLint
+- `yarn generate-favicon` - Generate favicon from Lucide icon
+
+## Favicon Configuration
+
+The favicon is automatically generated from any Lucide icon during installation, development, and build processes. Configure it in `src/lib/favicon.ts`:
+
+```typescript
+export const FAVICON_CONFIG = {
+  // Icon name from Lucide (e.g., Lightbulb, Zap, Brain, etc.)
+  icon: "Lightbulb",
+
+  // Icon size in pixels
+  size: 32,
+
+  // Stroke width for the icon
+  strokeWidth: 2,
+
+  // Output file path relative to project root
+  output: "public/favicon.svg",
+} as const;
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Available Icons
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Any icon from [Lucide](https://lucide.dev/icons) can be used. Popular options:
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `Lightbulb` - Lightbulb icon (default)
+- `Zap` - Lightning bolt
+- `Brain` - Brain icon
+- `Code` - Code brackets
+- `Sparkles` - Sparkles
+- `Wand2` - Magic wand
+
+## How It Works
+
+1. **Text Input**: As you type, the app sends your text to Google's Gemini AI
+2. **AI Prediction**: Gemini returns a JSON response with:
+   - `response`: The predicted text completion
+   - `leadingSpace`: Boolean indicating if a space should be added before the prediction
+3. **Smart Display**: The prediction appears with proper spacing and maintains your text's case style
+
+## Development
+
+This project uses:
+
+- **React 18** with TypeScript
+- **Vite** for fast development and building
+- **Tailwind CSS** for styling
+- **Lucide** for icons
+- **Google Gemini AI** for text completion
+
+The favicon is generated dynamically using a TypeScript script (`scripts/generate-favicon.mts`) that renders Lucide icons to SVG format.

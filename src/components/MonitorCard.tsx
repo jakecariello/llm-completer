@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/cn";
 import { usePredictiveText } from "@/hooks/usePredictiveText";
 import { Loader2, AlertCircle, Circle } from "lucide-react";
 
@@ -51,10 +51,12 @@ export function MonitorCard({ className }: MonitorCardProps) {
 
   // Wiggle animation for individual characters
   useEffect(() => {
+    const timeouts = wiggleTimeoutsRef.current;
+
     if (inputText) {
       // Clear all timeouts when user starts typing
-      wiggleTimeoutsRef.current.forEach((timeout) => clearTimeout(timeout));
-      wiggleTimeoutsRef.current.clear();
+      timeouts.forEach((timeout) => clearTimeout(timeout));
+      timeouts.clear();
       setWigglingChars(new Set());
       return;
     }
@@ -75,7 +77,7 @@ export function MonitorCard({ className }: MonitorCardProps) {
           scheduleCharWiggle(charIndex); // Schedule next wiggle for this char
         }
       }, randomDelay);
-      wiggleTimeoutsRef.current.set(charIndex, timeout);
+      timeouts.set(charIndex, timeout);
     };
 
     // Schedule wiggle for each character
@@ -84,7 +86,6 @@ export function MonitorCard({ className }: MonitorCardProps) {
     }
 
     return () => {
-      const timeouts = wiggleTimeoutsRef.current;
       timeouts.forEach((timeout) => clearTimeout(timeout));
       timeouts.clear();
     };
