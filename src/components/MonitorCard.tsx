@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { usePredictiveText } from "@/hooks/usePredictiveText";
 
 interface MonitorCardProps {
   className?: string;
@@ -8,16 +9,27 @@ interface MonitorCardProps {
 
 export function MonitorCard({ className }: MonitorCardProps) {
   const [inputText, setInputText] = useState("");
-  const [predictiveText, setPredictiveText] = useState("");
+  const {
+    predictiveText,
+    isLoading,
+    error,
+    updatePrediction,
+    clearPrediction,
+  } = usePredictiveText();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;
     setInputText(value);
 
-    // TODO: Implement predictive text logic here
-    // This is where you'll add the callback for every keypress
-    // to populate the lookahead text
-    setPredictiveText(""); // Placeholder for now
+    // Update prediction with debounced API call
+    updatePrediction(value);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    // Clear prediction when user presses backspace or delete
+    if (e.key === "Backspace" || e.key === "Delete") {
+      clearPrediction();
+    }
   };
 
   return (
@@ -51,30 +63,59 @@ export function MonitorCard({ className }: MonitorCardProps) {
 
             {/* Text input area */}
             <div className="flex-1 flex flex-col">
-              <textarea
-                value={inputText}
-                onChange={handleInputChange}
-                placeholder="Start typing..."
-                className="w-full h-32 bg-transparent text-slate-100 text-lg font-mono resize-none outline-none placeholder:text-slate-500"
-                style={{
-                  fontFamily:
-                    'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace',
-                }}
-              />
+              <div className="relative">
+                <textarea
+                  value={inputText}
+                  onChange={handleInputChange}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Start typing..."
+                  className="w-full h-32 bg-transparent text-slate-100 text-lg font-mono resize-none outline-none placeholder:text-slate-500 relative z-10"
+                  style={{
+                    fontFamily:
+                      'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace',
+                  }}
+                />
 
-              {/* Predictive text display */}
-              {predictiveText && (
-                <div className="mt-2 text-slate-400 text-lg font-mono opacity-60">
-                  {predictiveText}
-                </div>
-              )}
+                {/* Predictive text overlay */}
+                {predictiveText && (
+                  <div className="absolute top-0 left-0 w-full h-32 pointer-events-none">
+                    <div className="text-slate-400 text-lg font-mono opacity-40 leading-relaxed">
+                      {inputText}
+                      <span className="text-slate-300 opacity-60">
+                        {predictiveText}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Loading indicator */}
+                {isLoading && (
+                  <div className="absolute top-2 right-2 text-slate-500 text-sm font-mono">
+                    <div className="animate-pulse">...</div>
+                  </div>
+                )}
+
+                {/* Error indicator */}
+                {error && (
+                  <div className="absolute top-2 right-2 text-red-400 text-sm font-mono">
+                    ⚠️
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Status line */}
             <div className="mt-8 pt-4 border-t border-slate-700/50">
               <div className="flex justify-between text-sm text-slate-500 font-mono">
-                <span>Ready</span>
+                <span>
+                  {isLoading ? "Thinking..." : error ? "Error" : "Ready"}
+                </span>
                 <span>{inputText.length} chars</span>
+                {predictiveText && (
+                  <span className="text-slate-400">
+                    {predictiveText.length} chars predicted
+                  </span>
+                )}
               </div>
             </div>
           </div>
