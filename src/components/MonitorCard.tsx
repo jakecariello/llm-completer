@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { usePredictiveText } from "@/hooks/usePredictiveText";
 
@@ -50,40 +49,39 @@ export function MonitorCard({ className }: MonitorCardProps) {
   }, [predictiveText, isLoading]);
 
   return (
-    <Card className={cn("w-full max-w-2xl mx-auto", className)}>
-      <CardContent className="p-6">
-        <h1 className="text-2xl font-semibold mb-4">LLM Completer</h1>
+    <div className={cn("w-full max-w-4xl mx-auto px-8", className)}>
+      <div className="space-y-8">
+        <h1 className="text-6xl font-light text-center">LLM Completer</h1>
 
-        <div className="space-y-4">
-          <div className="relative">
-            <textarea
-              value={inputText}
-              onChange={handleInputChange}
-              onKeyDown={handleKeyDown}
-              placeholder="Start typing..."
-              className="w-full h-32 p-3 border rounded-md resize-none"
-            />
+        <div className="relative">
+          <textarea
+            value={inputText}
+            onChange={handleInputChange}
+            onKeyDown={handleKeyDown}
+            placeholder="Start typing..."
+            className="w-full text-5xl leading-relaxed bg-transparent border-none outline-none resize-none placeholder:text-muted-foreground"
+            style={{ height: "200px" }}
+          />
 
-            {predictiveText && (
-              <div className="absolute top-3 left-3 w-full h-32 pointer-events-none">
-                <div
-                  className={`text-muted-foreground transition-opacity duration-200 ${
-                    isVisible ? "opacity-40" : "opacity-0"
-                  }`}
-                >
-                  {inputText}
-                  <span className="opacity-60">{predictiveText}</span>
-                </div>
+          {predictiveText && (
+            <div className="absolute top-0 left-0 w-full pointer-events-none">
+              <div
+                className={`text-5xl leading-relaxed text-muted-foreground transition-opacity duration-200 ${
+                  isVisible ? "opacity-40" : "opacity-0"
+                }`}
+                style={{ height: "200px" }}
+              >
+                {inputText}
+                <span className="opacity-60">{predictiveText}</span>
               </div>
-            )}
-          </div>
-
-          <div className="flex justify-between text-sm text-muted-foreground">
-            <span>{isLoading ? "Thinking..." : error ? "Error" : "Ready"}</span>
-            <span>{inputText.length} chars</span>
-          </div>
+            </div>
+          )}
         </div>
-      </CardContent>
-    </Card>
+
+        <div className="text-center text-sm text-muted-foreground">
+          {isLoading ? "Thinking..." : error ? "Error" : "Ready"}
+        </div>
+      </div>
+    </div>
   );
 }

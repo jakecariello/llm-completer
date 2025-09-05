@@ -30,11 +30,13 @@ export class GeminiService {
     this.isGenerating = true;
 
     try {
-      const prompt = `You are an AI writing assistant. Given the following text, provide a helpful continuation or completion that would naturally follow. Keep it concise (1-3 sentences max) and maintain the same tone and style.
+      const prompt = `I want you to act as a text adder. By that I mean I will give you a bit of text below that will contain full words in a sentence and then may end in a word cut off somewhere. That text may be anywhere from 0 to 16 characters or so. I want you to complete the phrase/sentence, and then add two more full sentences of context. When completing, you are trying to guess what I, the prompter, is trying to say. This is not constrained to an LLM context; imagine I could be saying anything in literally any kind of (not just literary) but online textual source, ranging from forums and chats to social media to reference sites to government sites to knowledge databases to libraries, etc. Make sure you are mimicking the style of the text already there and tend to give shorter responses for shorter prompts. Also make sure to inject a bit of randomness into your responses so that it's not always the same.
 
-Text: "${inputText}"
+----------BEGIN TEXT----------
+${inputText}
+----------END TEXT----------
 
-Provide only the continuation text, no explanations or quotes.`;
+Provide only the completion text, no explanations or quotes.`;
 
       const result = await this.model.generateContent(prompt);
       const response = await result.response;
