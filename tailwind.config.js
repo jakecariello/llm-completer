@@ -51,6 +51,20 @@ module.exports = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      animation: {
+        wiggle: "wiggle 1.2s ease-in-out",
+      },
+      keyframes: {
+        wiggle: {
+          "0%, 100%": { transform: "translateX(0) rotate(0deg)" },
+          "15%": { transform: "translateX(-3px) rotate(-15deg)" },
+          "30%": { transform: "translateX(3px) rotate(15deg)" },
+          "45%": { transform: "translateX(-2px) rotate(-8deg)" },
+          "60%": { transform: "translateX(2px) rotate(8deg)" },
+          "75%": { transform: "translateX(-1px) rotate(-4deg)" },
+          "90%": { transform: "translateX(1px) rotate(4deg)" },
+        },
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],
