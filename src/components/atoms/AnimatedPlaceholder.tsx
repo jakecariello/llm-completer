@@ -60,7 +60,7 @@ export function AnimatedPlaceholder({
   return (
     <div
       className={cn(
-        "text-5xl leading-relaxed text-muted-foreground opacity-40 pl-2",
+        "text-5xl leading-relaxed text-muted-foreground opacity-40 pl-2 serif-text",
         className
       )}
     >

@@ -44,7 +44,7 @@ export function usePredictiveText() {
       }
       timeoutRef.current = setTimeout(() => {
         getPrediction(text);
-      }, 500);
+      }, 2000);
     },
     [getPrediction]
   );

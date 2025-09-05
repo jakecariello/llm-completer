@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
 import { usePredictiveText } from "@/hooks/usePredictiveText";
-import { AnimatedPlaceholder } from "@/components/AnimatedPlaceholder";
-import { StatusIndicator } from "@/components/StatusIndicator";
+import { AnimatedPlaceholder, StatusIndicator } from "@/components/atoms";
 
 interface MonitorCardProps {
   className?: string;
@@ -70,7 +69,7 @@ export function MonitorCard({ className }: MonitorCardProps) {
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
               placeholder=""
-              className="w-full text-5xl leading-relaxed bg-transparent border-none outline-none resize-none overflow-hidden"
+              className="w-full text-5xl leading-relaxed bg-transparent border-none outline-none resize-none overflow-hidden serif-text"
               style={{ height: "200px" }}
             />
 
@@ -83,7 +82,7 @@ export function MonitorCard({ className }: MonitorCardProps) {
             {predictiveText && (
               <div className="absolute top-0 left-0 w-full pointer-events-none">
                 <div
-                  className={`text-5xl leading-relaxed text-muted-foreground transition-opacity duration-200 ${
+                  className={`text-5xl leading-relaxed text-muted-foreground serif-text transition-opacity duration-200 ${
                     isVisible ? "opacity-40" : "opacity-0"
                   }`}
                   style={{ height: "200px" }}
