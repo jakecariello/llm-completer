@@ -90,7 +90,7 @@ export function MonitorCard({ className }: MonitorCardProps) {
                 >
                   <span className="opacity-0">{inputText}</span>
                   <span className="opacity-60">
-                    {leadingSpace ? " " : ""}
+                    {leadingSpace && !inputText.endsWith(" ") && " "}
                     {predictiveText}
                   </span>
                 </div>
